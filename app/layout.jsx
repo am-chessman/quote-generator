@@ -1,22 +1,25 @@
+import { Inter, Merienda } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const merienda = Merienda({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-merienda",
+});
+
 export const metadata = {
-  title: "Quotes",
-  description: "Most famous quotes",
+  title: "Quote Generator",
+  description: "A curated random quote generator with a polished, responsive UI.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-        <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap" rel="stylesheet" />
-        <link rel="icon" type="image/ico" sizes="32x32" href="favicon.ico"/>
-      </head>
-      <body>
-        {children}
-      </body>
+      <body className={`${inter.variable} ${merienda.variable}`}>{children}</body>
     </html>
   );
 }
